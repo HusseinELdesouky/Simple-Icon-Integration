@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Icon Integration</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f5ff 0%, #e2eafd 50%, #d5dff8 100%);
+      color: #2d3748;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+      color: #1a202c;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 5px;
+      background: linear-gradient(to right, #4F46E5, #667eea);
+      margin: 18px auto;
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      justify-items: center;
+    }
+
+    .service-card {
+      background: white;
+      padding: 35px 20px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #eef2f7;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s ease, opacity 0.5s ease;
+      position: relative;
+    }
+
+    .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) !important;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+      border-color: #dbeafe;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, transparent, #4F46E5, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .icon {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: linear-gradient(135deg, #4F46E5, #3730A3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      cursor: pointer; /* 👉 شكل اليد عند الهوفر على الأيقونة */
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .icon {
+      transform: scale(1.1) rotate(5deg);
+      color: #4338CA;
+    }
+
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 12px 0;
+    }
+
+    .service-card:hover .service-title {
+      color: #4338CA;
+    }
+
+    .service-desc {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .learn-more {
+      background: linear-gradient(to right, #4F46E5, #667eea);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    .learn-more:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+      background: linear-gradient(to right, #3730A3, #4F46E5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.9rem;
+        margin-bottom: 40px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+      }
+      .icon {
+        font-size: 2.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+        padding: 0 10px;
+      }
+      .service-card {
+        max-width: 100%;
+        padding: 30px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Our Services</h1>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">&lt;/&gt;</div>
+        <div class="service-title">Web Development</div>
+        <div class="service-desc">Modern websites built with clean, responsive code.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🎨</div>
+        <div class="service-title">UI Design</div>
+        <div class="service-desc">Beautiful, intuitive interfaces that users love.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">📱</div>
+        <div class="service-title">Responsive</div>
+        <div class="service-desc">Perfect on all devices: desktop, tablet, and mobile.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <div class="service-title">Fast Performance</div>
+        <div class="service-desc">Optimized for speed, SEO, and smooth experience.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🔒</div>
+        <div class="service-title">Security</div>
+        <div class="service-desc">Secure your data with industry-standard practices.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🌐</div>
+        <div class="service-title">SEO Friendly</div>
+        <div class="service-desc">Built to rank well and drive organic traffic.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🔄</div>
+        <div class="service-title">Maintenance</div>
+        <div class="service-desc">Ongoing updates, bug fixes, and improvements.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">💬</div>
+        <div class="service-title">24/7 Support</div>
+        <div class="service-desc">Always here to help after project delivery.</div>
+        <button class="learn-more">Learn More</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Animation
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>
